@@ -100,7 +100,7 @@ final class GenericMojoTest {
         ) {
             out.putNextEntry(new ZipEntry(".ebextensions/"));
             if (!config.isEmpty()) {
-                out.putNextEntry(new ZipEntry(".ebextensions/config.yaml"));
+                out.putNextEntry(new ZipEntry(".ebextensions/01.config"));
                 out.write(config.getBytes(StandardCharsets.UTF_8));
             }
         }
