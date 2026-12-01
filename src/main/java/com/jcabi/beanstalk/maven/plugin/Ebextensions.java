@@ -87,6 +87,7 @@ final class Ebextensions {
         while (entries.hasMoreElements()) {
             final ZipEntry entry = entries.nextElement();
             if (entry.getName().startsWith(".ebextensions/")
+                && entry.getName().endsWith(".config")
                 && !entry.isDirectory()) {
                 configs.add(entry);
             }
