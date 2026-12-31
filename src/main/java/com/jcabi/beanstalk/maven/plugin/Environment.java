@@ -23,6 +23,7 @@ import com.jcabi.aspects.Loggable;
 import com.jcabi.log.Logger;
 import jakarta.validation.constraints.NotNull;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -252,14 +253,16 @@ final class Environment {
             );
             infos = this.infos();
         } while (infos.isEmpty());
-        try {
-            return IOUtils.toString(
-                URI.create(infos.get(0).getMessage()).toURL().openStream(),
-                StandardCharsets.UTF_8
-            );
-        } catch (final IOException ex) {
-            throw new IllegalStateException(ex);
+        final StringBuilder report = new StringBuilder();
+        for (final EnvironmentInfoDescription info : infos) {
+            report.append("Instance ").append(info.getEc2InstanceId()).append('\n');
+            try (InputStream stream = URI.create(info.getMessage()).toURL().openStream()) {
+                report.append(IOUtils.toString(stream, StandardCharsets.UTF_8)).append('\n');
+            } catch (final IOException ex) {
+                throw new IllegalStateException(ex);
+            }
         }
+        return report.toString();
     }
 
     /**
